@@ -1,0 +1,6 @@
+@AppRinha_HostAddress = http://localhost:5115
+
+GET {{AppRinha_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

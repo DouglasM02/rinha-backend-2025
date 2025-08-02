@@ -1,0 +1,18 @@
+﻿using Dapper;
+using System.Data;
+
+namespace AppRinha._2___Application.Handlers
+{
+    public class EnumAsStringHandler<T> : SqlMapper.TypeHandler<T> where T : struct, Enum
+    {
+        public override void SetValue(IDbDataParameter parameter, T value)
+        {
+            parameter.Value = value.ToString();
+        }
+
+        public override T Parse(object value)
+        {
+            return Enum.Parse<T>(value.ToString());
+        }
+    }
+}
